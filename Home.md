@@ -25,12 +25,21 @@
 
 ### ⚠️ Release v1.0.0 (Known Connection Bug)
 > [!WARNING]
-> **Known Issue: Session Validation Failure on Strict Browsers**
+> **Session Validation Failure on Strict Browsers**
 >
 > In the stable `v1.0.0` release, players using browsers with strict third-party cookie blocking enabled by default (such as **Samsung Internet**, **Safari / iOS Browsers**, and **Brave**) will experience a `Session validation failed` error when attempting to join or create a lobby.
 >
 > **Why this happens:** The current production deployment uses a split domain setup (Vercel for frontend, Cloud Run for backend), which causes browsers to flag our session cookies as "third-party". 
 
+> [!WARNING]
+> **Config file bugs**
+>
+> In the stable `v1.0.0` release, players couldn't create or join lobbies due to CORs issue.
+
+> [!WARNING]
+> **Refreshing the page while in a lobby or game**
+>
+> The state will break and the player will lose access to the lobby. Also the other 3 will need to leave and create new lobby. We suggets not to refresh your page during the game for now!
 ---
 
 ### 🚀 Release v1.0.1 (Hotfix - Deployed & Resolved)
@@ -39,9 +48,12 @@
 > 
 > We have fully resolved the browser-specific connection issues in the **v1.0.1** patch.
 > 
-> * **The Fix:** We successfully transitioned the session validation layer from domain-restricted cookies to a robust **cookie-less token validation** architecture. 
-> * **Result:** The game now runs flawlessly on all modern browsers, including Samsung Internet, Safari, Brave, and Chrome.
-> * *For full implementation details, see the [v1.0.1 Hotfix Details Page](v1.0.1).*
+> * **The Fix:** CORs bugs were successfuly resolved and now the client establishes connection with the server
+
+> [!NOTE]
+> **About the session validation error!**
+> 
+> We suggest using browsers that are less strict towards third-party cookies like Chrome or Firefox. Avoid Safari or Samsung Browser
 
 ---
 
@@ -50,20 +62,6 @@
 We are actively working on the next feature release, **v1.1.0**. Here is a preview of the premium additions planned:
 
 ### 🌟 Planned Features
-* **💬 In-Lobby & In-Game Chat:** Live interactive messaging so you can converse and strategist with teammates.
-* **🛡️ Private Password-Protected Lobbies:** Host private matches exclusively for your friends.
-* **🤖 Smart AFK Bot Stand-ins:** If a player disconnects mid-game, a smart AI Bot will immediately step in and take over their hand so the game never breaks.
-* **🎨 Sound Effects & Haptic Feedback:** High-quality card shuffle, dealing, and bidding sounds to elevate game immersion.
-* **📊 Player Stats & History:** Track your match wins, bidding history, and game stats.
-
----
-
-## 📖 Wiki Navigation
-
-Use these links to navigate through our engineering manuals and developer guides:
-
-* **🎨 [Frontend Development Setup Guide](https://github.com/sspeev/Online-Belote/blob/main/CLAUDE.md)**
-* **⚙️ [Backend Engine Setup Guide](https://github.com/sspeev/BeloteEngine/blob/main/CLAUDE.md)**
-* **📋 [Security Policy & SemVer Conventions](https://github.com/sspeev/Online-Belote/blob/main/SECURITY.md)**
-* **🚀 [Release Notes: v1.0.1 (Cookie-less hotfix)](v1.0.1)**
-* **🎯 [Roadmap: v1.1.0 (Upcoming features)](v1.1.0)**
+* **Combinations:** Bonus points that will affect the final result of every game.
+* **Refreshing functionality fix:** A fix for the known bug with the refreshing and losing the player state.
+* **Migration from npm to bun:** A new package manager will be used for faster package loading and better security.
